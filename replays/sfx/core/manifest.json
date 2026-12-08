@@ -1,0 +1,443 @@
+{
+  "schema": "azl-core-sfx-v1",
+  "clips": [
+    {
+      "id": "134600917401877",
+      "name": "ball hit ground",
+      "category": "bounce",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "134600917401877.mp3"
+    },
+    {
+      "id": "107708538951855",
+      "name": "ball hit ground 1",
+      "category": "bounce",
+      "originalVolume": 1.5,
+      "playbackSpeed": 1,
+      "file": "107708538951855.mp3"
+    },
+    {
+      "id": "101753994129617",
+      "name": "ball hit ground 2",
+      "category": "bounce",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "101753994129617.mp3"
+    },
+    {
+      "id": "108275895364370",
+      "name": "ball hit ground 3",
+      "category": "bounce",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "108275895364370.mp3"
+    },
+    {
+      "id": "133370927301258",
+      "name": "metalHit",
+      "category": "bounce",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "133370927301258.mp3"
+    },
+    {
+      "id": "106408314725615",
+      "name": "charge shot",
+      "category": "charge",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "106408314725615.mp3"
+    },
+    {
+      "id": "99875228931428",
+      "name": "charge shot ball charging",
+      "category": "charge",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "99875228931428.mp3"
+    },
+    {
+      "id": "100956352018146",
+      "name": "charge shot swing",
+      "category": "charge",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "100956352018146.mp3"
+    },
+    {
+      "id": "83281855357763",
+      "name": "charges",
+      "category": "charge",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "83281855357763.mp3"
+    },
+    {
+      "id": "84780212764701",
+      "name": "Body Fall - Foley - Grass - Light - Hit - Medium (Short) 04",
+      "category": "contact",
+      "originalVolume": 2,
+      "playbackSpeed": 1,
+      "file": "84780212764701.mp3"
+    },
+    {
+      "id": "137882936821175",
+      "name": "hitstop",
+      "category": "contact",
+      "originalVolume": 0.800000011920929,
+      "playbackSpeed": 1,
+      "file": "137882936821175.mp3"
+    },
+    {
+      "id": "91659314150979",
+      "name": "ragdoll 1",
+      "category": "contact",
+      "originalVolume": 2,
+      "playbackSpeed": 1,
+      "file": "91659314150979.mp3"
+    },
+    {
+      "id": "113245624532376",
+      "name": "ragdoll 2",
+      "category": "contact",
+      "originalVolume": 2,
+      "playbackSpeed": 1,
+      "file": "113245624532376.mp3"
+    },
+    {
+      "id": "101213707639775",
+      "name": "ragdoll 3",
+      "category": "contact",
+      "originalVolume": 2,
+      "playbackSpeed": 1,
+      "file": "101213707639775.mp3"
+    },
+    {
+      "id": "84219742384193",
+      "name": "Air dash",
+      "category": "dash",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "84219742384193.mp3"
+    },
+    {
+      "id": "81531982625294",
+      "name": "Air dash dashed",
+      "category": "dash",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "81531982625294.mp3"
+    },
+    {
+      "id": "80157960628620",
+      "name": "dashs",
+      "category": "dash",
+      "originalVolume": 0.5,
+      "playbackSpeed": 1,
+      "file": "80157960628620.mp3"
+    },
+    {
+      "id": "105267293181745",
+      "name": "newsuperdash_1",
+      "category": "dash",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "105267293181745.mp3"
+    },
+    {
+      "id": "71212694698006",
+      "name": "Side dash 1",
+      "category": "dash",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "71212694698006.mp3"
+    },
+    {
+      "id": "124780743838383",
+      "name": "Side dash 2",
+      "category": "dash",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "124780743838383.mp3"
+    },
+    {
+      "id": "137843464423285",
+      "name": "dribble1",
+      "category": "dribble",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "137843464423285.mp3"
+    },
+    {
+      "id": "89586643319891",
+      "name": "dribble2",
+      "category": "dribble",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "89586643319891.mp3"
+    },
+    {
+      "id": "134205866083041",
+      "name": "Feint",
+      "category": "dribble",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "134205866083041.mp3"
+    },
+    {
+      "id": "93842955825184",
+      "name": "Grass",
+      "category": "footstep",
+      "originalVolume": 0.25,
+      "playbackSpeed": 1,
+      "file": "93842955825184.mp3"
+    },
+    {
+      "id": "9083837523",
+      "name": "Grass",
+      "category": "footstep",
+      "originalVolume": 0.4000000059604645,
+      "playbackSpeed": 1,
+      "file": "9083837523.mp3"
+    },
+    {
+      "id": "89101813438422",
+      "name": "jump1",
+      "category": "jump",
+      "originalVolume": 1.5,
+      "playbackSpeed": 1,
+      "file": "89101813438422.mp3"
+    },
+    {
+      "id": "88941497335611",
+      "name": "jump2",
+      "category": "jump",
+      "originalVolume": 1.5,
+      "playbackSpeed": 1,
+      "file": "88941497335611.mp3"
+    },
+    {
+      "id": "91102482072948",
+      "name": "jump3",
+      "category": "jump",
+      "originalVolume": 1.5,
+      "playbackSpeed": 1,
+      "file": "91102482072948.mp3"
+    },
+    {
+      "id": "137102018393666",
+      "name": "catch 1",
+      "category": "keeper",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "137102018393666.mp3"
+    },
+    {
+      "id": "125161447036197",
+      "name": "catch 2",
+      "category": "keeper",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "125161447036197.mp3"
+    },
+    {
+      "id": "123032238610620",
+      "name": "catch 3",
+      "category": "keeper",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "123032238610620.mp3"
+    },
+    {
+      "id": "126099651773377",
+      "name": "DIRECTTHROW",
+      "category": "keeper",
+      "originalVolume": 10,
+      "playbackSpeed": 1,
+      "file": "126099651773377.mp3"
+    },
+    {
+      "id": "119510072087564",
+      "name": "frontgrab",
+      "category": "keeper",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "119510072087564.mp3"
+    },
+    {
+      "id": "139792117624169",
+      "name": "jumpgrab",
+      "category": "keeper",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "139792117624169.mp3"
+    },
+    {
+      "id": "133824935025333",
+      "name": "leftgrab",
+      "category": "keeper",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "133824935025333.mp3"
+    },
+    {
+      "id": "77349090806978",
+      "name": "rightgrab",
+      "category": "keeper",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "77349090806978.mp3"
+    },
+    {
+      "id": "90763558551757",
+      "name": "throwballs",
+      "category": "keeper",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "90763558551757.mp3"
+    },
+    {
+      "id": "139188429754704",
+      "name": "ballkick1",
+      "category": "kick",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "139188429754704.mp3"
+    },
+    {
+      "id": "85330213342849",
+      "name": "ballkick2",
+      "category": "kick",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "85330213342849.mp3"
+    },
+    {
+      "id": "74363268816229",
+      "name": "ballkick3",
+      "category": "kick",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "74363268816229.mp3"
+    },
+    {
+      "id": "114777904724026",
+      "name": "ballkicked",
+      "category": "kick",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "114777904724026.mp3"
+    },
+    {
+      "id": "83162315226560",
+      "name": "Kick shot 0",
+      "category": "kick",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "83162315226560.mp3"
+    },
+    {
+      "id": "82298575990153",
+      "name": "Kick shot 1",
+      "category": "kick",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "82298575990153.mp3"
+    },
+    {
+      "id": "78677213974260",
+      "name": "Kick shot 2",
+      "category": "kick",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "78677213974260.mp3"
+    },
+    {
+      "id": "109503463240513",
+      "name": "Kick shot 3",
+      "category": "kick",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "109503463240513.mp3"
+    },
+    {
+      "id": "119003836316322",
+      "name": "kick startup",
+      "category": "kick",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "119003836316322.mp3"
+    },
+    {
+      "id": "133015267473370",
+      "name": "count",
+      "category": "match",
+      "originalVolume": 1.5,
+      "playbackSpeed": 1,
+      "file": "133015267473370.mp3"
+    },
+    {
+      "id": "131083466026176",
+      "name": "CrowdGOL",
+      "category": "match",
+      "originalVolume": 1.149999976158142,
+      "playbackSpeed": 1,
+      "file": "131083466026176.mp3"
+    },
+    {
+      "id": "116400756517171",
+      "name": "endgamegoal",
+      "category": "match",
+      "originalVolume": 1.5,
+      "playbackSpeed": 1,
+      "file": "116400756517171.mp3"
+    },
+    {
+      "id": "139998543767228",
+      "name": "endgamewhistle",
+      "category": "match",
+      "originalVolume": 1.5,
+      "playbackSpeed": 1,
+      "file": "139998543767228.mp3"
+    },
+    {
+      "id": "117818935224084",
+      "name": "goal",
+      "category": "match",
+      "originalVolume": 1.5,
+      "playbackSpeed": 1,
+      "file": "117818935224084.mp3"
+    },
+    {
+      "id": "105197020911610",
+      "name": "goal2",
+      "category": "match",
+      "originalVolume": 1.5,
+      "playbackSpeed": 1,
+      "file": "105197020911610.mp3"
+    },
+    {
+      "id": "118229519201475",
+      "name": "Touch ball 1",
+      "category": "touch",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "118229519201475.mp3"
+    },
+    {
+      "id": "115716334341724",
+      "name": "Touch ball 2",
+      "category": "touch",
+      "originalVolume": 1,
+      "playbackSpeed": 1,
+      "file": "115716334341724.mp3"
+    }
+  ],
+  "missing": [
+    {
+      "id": "687874741",
+      "reason": "silent, original volume zero"
+    }
+  ]
+}
