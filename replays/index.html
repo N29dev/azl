@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10141b"><meta name="description" content="Local AZL match replay studio"><title>Replay Studio · AZL</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10141b;color:#e5eaf1;font:14px system-ui,sans-serif}main{max-width:1250px;margin:auto;padding:20px}header,.controls,.timeline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:25px;margin:0}small,p{color:#aab6c5}button,select,label.import{background:#202a36;color:#eef2f7;border:1px solid #435062;border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}button:hover,select:hover,label.import:hover{background:#324358}button.primary{background:#b7dcfa;color:#102337;font-weight:700}button:disabled{opacity:.4}canvas{display:block;width:100%;height:clamp(320px,65vh,720px);touch-action:none}.stage{position:relative;overflow:hidden;background:#162331;border:1px solid #354254;border-radius:12px}.hud{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:18px;background:#10141be8;padding:9px 16px;border-radius:8px;pointer-events:none;white-space:nowrap}.hud strong{font-size:24px}.a{color:#7fa7ff}.b{color:#ffb06c}.controls,.timeline{margin:12px 0}.timeline input{flex:1;min-width:100px;accent-color:#93c5fd}.panel{display:grid;grid-template-columns:1fr 1fr;gap:12px}.panel>div{border:1px solid #354254;border-radius:8px;padding:12px;min-width:0}#roster,#events{white-space:pre-line;line-height:1.6;max-height:220px;overflow:auto}#notice{color:#eac081}#status{font-variant-numeric:tabular-nums}input[type=file]{max-width:100%;width:13rem}a{color:#b7dcfa}.hint{font-size:12px}#stage:fullscreen canvas{height:100vh}#stage:fullscreen{border:0}.badge{font-size:11px;color:#b7dcfa;border:1px solid #435062;padding:4px 8px;border-radius:999px}@media(max-width:650px){main{padding:10px}.panel{grid-template-columns:1fr}h1{font-size:20px}.hud{gap:9px;padding:6px 10px}.controls label{width:100%}.controls select{max-width:100%}}
-</style></head><body><main><header><div><small>AZURE LATCH / MATCH REVIEW</small><h1>Replay Studio <span class="badge">Preview v3.9</span></h1></div><a href="/builder/">Skill Builder</a></header>
+</style></head><body><main><header><div><small>AZURE LATCH / MATCH REVIEW</small><h1>Replay Studio <span class="badge">Preview v3.10</span></h1></div><a href="/builder/">Skill Builder</a></header>
 <p>Import an AZL recording to review movement, possession and match events. Files are processed locally; nothing is uploaded.</p>
 <div class="controls"><label class="import">Open replay <input id="files" type="file" multiple accept=".zip,.json"></label><select id="matchSelect" aria-label="Recording" hidden></select><details><summary>Manual core pack fallback</summary><label class="import"><input id="corePack" type="file" accept=".zip"></label></details><span id="coreStatus" class="hint">Checking core library…</span><label class="import">Extra animations <input id="assets" type="file" multiple accept=".json,.zip"></label><label class="import">Animation folder <input id="assetFolder" type="file" webkitdirectory multiple></label><span id="assetStatus" class="hint">No local animations</span></div>
 <div class="stage" id="stage"><canvas id="canvas" aria-label="Replay pitch"></canvas><div class="hud"><strong class="a" id="a">–</strong><span id="clock">--:--</span><strong class="b" id="b">–</strong></div></div>
@@ -191,6 +191,33 @@ const CoreAudio=(()=>{
   for(const x of r.events)if(/ scored /.test(x.text)&&x.t-(last.get('goal')??-Infinity)>=500){last.set('goal',x.t);for(const id of ['117818935224084','105197020911610','131083466026176'])result.push({t:x.t,id,inferred:true,spatial:false,group:'goal'})}
   for(const [id,arr] of r.actor){let prev=null;for(const x of arr){if(prev&&!prev.ragdoll&&x.state?.ragdoll)add(x.t,'contact','ragdoll:'+id,400,id);prev=x.state}}
   for(const [id,arr] of r.animations){let prior=new Set();for(const x of arr){const next=new Set();for(const tr of x.tracks||[]){const k=String(tr.track??tr.assetId);if(tr.weight<.08)continue;next.add(k);if(!prior.has(k)&&String(tr.assetId)==='80330677678466')add(x.t,'jump','jump:'+id,250,id)}prior=next}}
+  // M1 cues follow baseClient: begin charge, two simultaneous full-charge sounds, release.
+  // Only a normal kick's explicit paused track confirms full charge; oldkick starts paused.
+  for(const [actorId,arr] of r.animations){
+   let prev=new Map(),full=new Set(),begun=new Set();
+   const cue=(time,id,group)=>{if(!Number.isFinite(time)||time<r.frames[0].t||time>r.frames.at(-1).t)return;result.push({t:time,id,inferred:true,actorId,group,follow:true})};
+   for(const x of arr){
+    const next=new Map();
+    for(const tr of x.tracks||[]){
+     const asset=String(tr.assetId),key=String(tr.track??asset),k=asset+':'+key;
+     if(!['136483618099603','84550516017944','76587445975710'].includes(asset))continue;
+     next.set(k,tr);
+     const p=prev.get(k),live=(tr.targetWeight??tr.weight??0)>0;
+     if(asset==='76587445975710'){
+      if(live&&!begun.has(k)){begun.add(k);cue(x.t,'100956352018146','m1-release')}
+      continue;
+     }
+     if(live&&!begun.has(k)){begun.add(k);cue(x.t,'106408314725615','m1-start')}
+     if(asset==='136483618099603'&&live&&tr.speed===0&&p?.speed>0&&!full.has(k)){
+      full.add(k);cue(x.t,'83281855357763','m1-full');cue(x.t,'99875228931428','m1-full');
+     }
+     if(asset==='84550516017944'&&p?.speed===0&&tr.speed>0&&begun.has(k)&&!full.has(k+'-release')){
+      full.add(k+'-release');cue(x.t,'100956352018146','m1-release');
+     }
+    }
+    prev=next;
+   }
+  }
   let prevV=null,priorF=null,sourceIdx=0;for(const f of r.frames){while(sourceIdx+1<r.sources.length&&r.sources[sourceIdx+1].t<=f.t)sourceIdx++;const source=r.sources[sourceIdx];if(!f.ball||!priorF?.ball||f.t-priorF.t>100||source?.source==='carried'){prevV=null;priorF=f;continue}const dt=(f.t-priorF.t)/1000;const vy=f.velocity?.[1]??((f.ball[1]-priorF.ball[1])/Math.max(.001,dt));if(prevV!==null&&prevV< -5&&vy>3&&f.ball[1]<2.8)add(f.t,'bounce','bounce',250);prevV=vy;priorF=f}
   return result.sort((a,b)=>a.t-b.t);
  }
