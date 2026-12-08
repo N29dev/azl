@@ -264,7 +264,8 @@ const ReplayModels=(()=>{
  // Round the faceted panels onto the physical sphere using one subdivision.
  const ballFaces=football.flatMap(f=>{const m=unit(mean(f.p));return f.p.map((v,i)=>{const n=f.p[(i+1)%f.p.length],mid=unit(v.map((x,k)=>(x+n[k])/2));return [{p:[m,v,mid],dark:f.dark},{p:[m,mid,n],dark:f.dark}] }).flat()});
  const meshes={torso:bevel(1.98,1.98,.99,.055),limb:bevel(.96,1.98,.96,.045),head:head()};
- return {sub,dot,cross,unit,mean,rotate,world,bevel,meshes,football,ballFaces};
+ const sections=new Map();function section(height){const key=height.toFixed(3);if(!sections.has(key))sections.set(key,bevel(.96,height,.96,.045));return sections.get(key)}
+ return {sub,dot,cross,unit,mean,rotate,world,bevel,section,meshes,football,ballFaces};
 })();
 
 function draw(){
@@ -360,8 +361,8 @@ function draw(){
  function panel(name,x1,x2,y1,y2,z,col){patch(name,[[x1,y1,z],[x2,y1,z],[x2,y2,z],[x1,y2,z]],col,[0,0,Math.sign(z)])}
  body('Torso',M.meshes.torso,kit,(c,n)=>Math.abs(n[0])>.75?shade(kit,.86):kit);
  body('Head',M.meshes.head,skin);
- for(const name of ['Left Arm','Right Arm']){const tr=pose[name];if(!tr)continue;for(const [y0,y1,col] of [[-1,.34,skin],[.34,1,kit]]){const mesh=M.bevel(.96,y1-y0,.96,.045);for(const ps of mesh)face(ps.map(v=>point(tr,[v[0],v[1]+(y0+y1)/2,v[2]])),col)}}
- for(const name of ['Left Leg','Right Leg']){const tr=pose[name];if(!tr)continue;for(const [y0,y1,col] of [[-1,-.72,'#263044'],[-.72,-.10,'#e6edf3'],[-.10,.15,skin],[.15,1,shorts]]){const mesh=M.bevel(.96,y1-y0,.96,.045);for(const ps of mesh)face(ps.map(v=>point(tr,[v[0],v[1]+(y0+y1)/2,v[2]])),col)}}
+ for(const name of ['Left Arm','Right Arm']){const tr=pose[name];if(!tr)continue;for(const [y0,y1,col] of [[-1,.34,skin],[.34,1,kit]]){const mesh=M.section(y1-y0);for(const ps of mesh)face(ps.map(v=>point(tr,[v[0],v[1]+(y0+y1)/2,v[2]])),col)}}
+ for(const name of ['Left Leg','Right Leg']){const tr=pose[name];if(!tr)continue;for(const [y0,y1,col] of [[-1,-.72,'#263044'],[-.72,-.10,'#e6edf3'],[-.10,.15,skin],[.15,1,shorts]]){const mesh=M.section(y1-y0);for(const ps of mesh)face(ps.map(v=>point(tr,[v[0],v[1]+(y0+y1)/2,v[2]])),col)}}
  if(detail){for(const z of [-.502,.502]){panel('Torso',-.86,-.73,-.82,.82,z,trim);panel('Torso',.73,.86,-.82,.82,z,trim);panel('Torso',-.30,.30,.79,.94,z,trim);panel('Torso',-.13,.13,.15,.51,z,trim);for(const name of ['Left Arm','Right Arm'])panel(name,-.45,.45,.27,.37,Math.sign(z)*.486,trim);for(const name of ['Left Leg','Right Leg'])panel(name,-.43,.43,-.29,-.19,Math.sign(z)*.486,kit)}
  // Roblox R6 forward face is the negative-Z face. Small eyes and a simple mouth.
  for(const ex of [-.19,.19])panel('Head',ex-.035,ex+.035,.03,.17,-.627,'#29313b');
